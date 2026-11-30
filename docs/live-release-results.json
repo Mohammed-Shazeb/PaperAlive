@@ -1,0 +1,418 @@
+{
+  "testedAt": "2026-11-15T07:39:53.783Z",
+  "mode": "Actual Groq requests through compiled server; synthetic text/PDF sources, not scientific evaluation",
+  "results": [
+    {
+      "kind": "text",
+      "importStatus": 200,
+      "analysis": {
+        "status": 200,
+        "data": {
+          "analysis": {
+            "data": {
+              "schemaVersion": 1,
+              "overview": [
+                {
+                  "text": "The passage describes a synthetic teaching example of a gate with two possible states—closed and open. When the gate is closed it retains a token; when open it releases the token. An observer then records the label of any released token. No empirical data such as rates or timing are provided.",
+                  "references": [
+                    {
+                      "segmentId": "paper-5c8937da8d761851134e-s1",
+                      "quote": "The gate has two states: closed and open. A closed gate retains the token. An open gate releases the token."
+                    },
+                    {
+                      "segmentId": "paper-5c8937da8d761851134e-s2",
+                      "quote": "An observer records the released token label."
+                    }
+                  ]
+                }
+              ],
+              "template": "process",
+              "nodes": [
+                {
+                  "id": "n1",
+                  "title": "Gate",
+                  "description": "A conceptual gate that can be in either a closed or open state.",
+                  "role": "entity",
+                  "references": [
+                    {
+                      "segmentId": "paper-5c8937da8d761851134e-s1",
+                      "quote": "The gate has two states: closed and open."
+                    }
+                  ]
+                },
+                {
+                  "id": "n2",
+                  "title": "Token",
+                  "description": "An abstract token that may be retained by or released from the gate.",
+                  "role": "entity",
+                  "references": [
+                    {
+                      "segmentId": "paper-5c8937da8d761851134e-s1",
+                      "quote": "A closed gate retains the token. An open gate releases the token."
+                    }
+                  ]
+                },
+                {
+                  "id": "n3",
+                  "title": "Observer",
+                  "description": "A teaching‑example observer that records the label of any token that is released.",
+                  "role": "entity",
+                  "references": [
+                    {
+                      "segmentId": "paper-5c8937da8d761851134e-s2",
+                      "quote": "An observer records the released token label."
+                    }
+                  ]
+                }
+              ],
+              "edges": [
+                {
+                  "id": "e1",
+                  "source": "n1",
+                  "target": "n2",
+                  "label": "Closed state → retains token; Open state → releases token",
+                  "kind": "process",
+                  "references": [
+                    {
+                      "segmentId": "paper-5c8937da8d761851134e-s1",
+                      "quote": "A closed gate retains the token. An open gate releases the token."
+                    }
+                  ]
+                },
+                {
+                  "id": "e2",
+                  "source": "n2",
+                  "target": "n3",
+                  "label": "Observer records label of released token",
+                  "kind": "data flow",
+                  "references": [
+                    {
+                      "segmentId": "paper-5c8937da8d761851134e-s2",
+                      "quote": "An observer records the released token label."
+                    }
+                  ]
+                }
+              ],
+              "questions": [
+                {
+                  "id": "q1",
+                  "prompt": "What are the two possible states of the gate?",
+                  "options": [
+                    "Closed and open",
+                    "On and off",
+                    "High and low",
+                    "Active and inactive"
+                  ],
+                  "answer": 0,
+                  "explanation": "The passage explicitly states the gate has two states: closed and open.",
+                  "references": [
+                    {
+                      "segmentId": "paper-5c8937da8d761851134e-s1",
+                      "quote": "The gate has two states: closed and open."
+                    }
+                  ]
+                },
+                {
+                  "id": "q2",
+                  "prompt": "What does the gate do when it is in the closed state?",
+                  "options": [
+                    "Retains the token",
+                    "Releases the token",
+                    "Changes its color",
+                    "Emits a sound"
+                  ],
+                  "answer": 0,
+                  "explanation": "In the closed state the gate retains the token, as described in the passage.",
+                  "references": [
+                    {
+                      "segmentId": "paper-5c8937da8d761851134e-s1",
+                      "quote": "A closed gate retains the token."
+                    }
+                  ]
+                },
+                {
+                  "id": "q3",
+                  "prompt": "Who records the label of a released token?",
+                  "options": [
+                    "The gate",
+                    "The token",
+                    "An observer",
+                    "A computer"
+                  ],
+                  "answer": 2,
+                  "explanation": "The passage notes that an observer records the released token label.",
+                  "references": [
+                    {
+                      "segmentId": "paper-5c8937da8d761851134e-s2",
+                      "quote": "An observer records the released token label."
+                    }
+                  ]
+                }
+              ],
+              "missingInformation": [
+                "No quantitative data (rates, timing, accuracy) are provided for the gate’s operation.",
+                "The passage does not describe any physical implementation or experimental validation."
+              ]
+            },
+            "mode": "live",
+            "date": "2026-11-15",
+            "review": "AI-generated; not independently reviewed. Source matching is a text check only.",
+            "coverage": [
+              "paper-5c8937da8d761851134e-s1",
+              "paper-5c8937da8d761851134e-s2"
+            ],
+            "status": "complete"
+          }
+        }
+      }
+    },
+    {
+      "kind": "text",
+      "chat": {
+        "status": 200,
+        "data": {
+          "answer": {
+            "claims": [
+              {
+                "text": "The passage describes a synthetic test where a gate can be in one of two states: closed or open.",
+                "kind": "paper",
+                "references": [
+                  {
+                    "segmentId": "paper-5c8937da8d761851134e-s1",
+                    "quote": "The gate has two states: closed and open."
+                  }
+                ]
+              },
+              {
+                "text": "In the closed state the gate retains the token, while in the open state it releases the token.",
+                "kind": "paper",
+                "references": [
+                  {
+                    "segmentId": "paper-5c8937da8d761851134e-s1",
+                    "quote": "A closed gate retains the token. An open gate releases the token."
+                  }
+                ]
+              },
+              {
+                "text": "An observer records the label of any token that is released, but this is presented only as a teaching example, not as evidence of a real physical mechanism.",
+                "kind": "paper",
+                "references": [
+                  {
+                    "segmentId": "paper-5c8937da8d761851134e-s2",
+                    "quote": "An observer records the released token label. This is a teaching example only, not evidence of a physical mechanism."
+                  }
+                ]
+              },
+              {
+                "text": "The supplied text does not provide any quantitative information such as the rate of token release, elapsed time, or experimental accuracy.",
+                "kind": "limitation",
+                "references": [
+                  {
+                    "segmentId": "paper-5c8937da8d761851134e-s1",
+                    "quote": "No rate, elapsed time or experimental accuracy is provided."
+                  }
+                ]
+              }
+            ]
+          },
+          "coverage": [
+            "paper-5c8937da8d761851134e-s1",
+            "paper-5c8937da8d761851134e-s2"
+          ]
+        }
+      }
+    },
+    {
+      "kind": "pdf",
+      "importStatus": 200,
+      "analysis": {
+        "status": 200,
+        "data": {
+          "analysis": {
+            "data": {
+              "schemaVersion": 1,
+              "overview": [
+                {
+                  "text": "The synthetic test fixture describes a simple model that alternates between an active and an inactive state. When in the active state, the model generates a test product.",
+                  "references": [
+                    {
+                      "segmentId": "paper-b17aaa37f9cc59bd9bd7-s1",
+                      "quote": "The test model has an active state and an inactive state. It switches between both states. The active state produces a test product."
+                    }
+                  ]
+                }
+              ],
+              "template": "process",
+              "nodes": [
+                {
+                  "id": "n1",
+                  "title": "Inactive State",
+                  "description": "The model is not producing any product.",
+                  "role": "state",
+                  "references": [
+                    {
+                      "segmentId": "paper-b17aaa37f9cc59bd9bd7-s1",
+                      "quote": "inactive state"
+                    }
+                  ]
+                },
+                {
+                  "id": "n2",
+                  "title": "Active State",
+                  "description": "The model is engaged and capable of producing a test product.",
+                  "role": "state",
+                  "references": [
+                    {
+                      "segmentId": "paper-b17aaa37f9cc59bd9bd7-s1",
+                      "quote": "active state"
+                    }
+                  ]
+                },
+                {
+                  "id": "n3",
+                  "title": "Test Product",
+                  "description": "The output generated while the model is in the active state.",
+                  "role": "output",
+                  "references": [
+                    {
+                      "segmentId": "paper-b17aaa37f9cc59bd9bd7-s1",
+                      "quote": "The active state produces a test product."
+                    }
+                  ]
+                }
+              ],
+              "edges": [
+                {
+                  "id": "e1",
+                  "source": "n1",
+                  "target": "n2",
+                  "label": "switches to",
+                  "kind": "process",
+                  "references": [
+                    {
+                      "segmentId": "paper-b17aaa37f9cc59bd9bd7-s1",
+                      "quote": "It switches between both states."
+                    }
+                  ]
+                },
+                {
+                  "id": "e2",
+                  "source": "n2",
+                  "target": "n1",
+                  "label": "switches to",
+                  "kind": "process",
+                  "references": [
+                    {
+                      "segmentId": "paper-b17aaa37f9cc59bd9bd7-s1",
+                      "quote": "It switches between both states."
+                    }
+                  ]
+                },
+                {
+                  "id": "e3",
+                  "source": "n2",
+                  "target": "n3",
+                  "label": "produces",
+                  "kind": "data flow",
+                  "references": [
+                    {
+                      "segmentId": "paper-b17aaa37f9cc59bd9bd7-s1",
+                      "quote": "The active state produces a test product."
+                    }
+                  ]
+                }
+              ],
+              "questions": [
+                {
+                  "id": "q1",
+                  "prompt": "Which state generates the test product?",
+                  "options": [
+                    "Inactive State",
+                    "Active State",
+                    "Both states",
+                    "Neither state"
+                  ],
+                  "answer": 1,
+                  "explanation": "The passage states that the active state produces a test product.",
+                  "references": [
+                    {
+                      "segmentId": "paper-b17aaa37f9cc59bd9bd7-s1",
+                      "quote": "The active state produces a test product."
+                    }
+                  ]
+                },
+                {
+                  "id": "q2",
+                  "prompt": "What does the model do between the active and inactive states?",
+                  "options": [
+                    "It remains static",
+                    "It switches between them",
+                    "It creates a third state",
+                    "It shuts down"
+                  ],
+                  "answer": 1,
+                  "explanation": "The text says the model switches between both states.",
+                  "references": [
+                    {
+                      "segmentId": "paper-b17aaa37f9cc59bd9bd7-s1",
+                      "quote": "It switches between both states."
+                    }
+                  ]
+                }
+              ],
+              "missingInformation": []
+            },
+            "mode": "live",
+            "date": "2026-11-15",
+            "review": "AI-generated; not independently reviewed. Source matching is a text check only.",
+            "coverage": [
+              "paper-b17aaa37f9cc59bd9bd7-s1",
+              "paper-b17aaa37f9cc59bd9bd7-s2"
+            ],
+            "status": "complete"
+          }
+        }
+      }
+    },
+    {
+      "kind": "pdf",
+      "chat": {
+        "status": 200,
+        "data": {
+          "answer": {
+            "claims": [
+              {
+                "text": "The supplied text describes a synthetic test fixture that is not a real scientific paper. It states that the test model has an active state and an inactive state, switches between them, and that the active state produces a test product. It also notes that the content is only for checking text extraction and that page boundaries must be preserved on the second page.",
+                "kind": "paper",
+                "references": [
+                  {
+                    "segmentId": "paper-b17aaa37f9cc59bd9bd7-s1",
+                    "quote": "SYNTHETIC TEST FIXTURE - not a real scientific paper The test model has an active state and an inactive state. It switches between both states. The active state produces a test product. This content checks text extraction only."
+                  },
+                  {
+                    "segmentId": "paper-b17aaa37f9cc59bd9bd7-s2",
+                    "quote": "Second page of the synthetic extraction fixture. Page boundaries must be preserved."
+                  }
+                ]
+              },
+              {
+                "text": "The supplied text does not provide any scientific data, experimental results, methodology details, author information, publication year, or any real findings.",
+                "kind": "limitation",
+                "references": [
+                  {
+                    "segmentId": "paper-b17aaa37f9cc59bd9bd7-s1",
+                    "quote": "SYNTHETIC TEST FIXTURE - not a real scientific paper"
+                  }
+                ]
+              }
+            ]
+          },
+          "coverage": [
+            "paper-b17aaa37f9cc59bd9bd7-s1",
+            "paper-b17aaa37f9cc59bd9bd7-s2"
+          ]
+        }
+      }
+    }
+  ]
+}

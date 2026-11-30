@@ -1,0 +1,31 @@
+# Single-process preview only. Replace paperalive.example with your real host,
+# provision its HTTPS certificate, and set APP_ORIGIN=https://paperalive.example.
+# This template is not an installed or tested public proxy configuration.
+limit_req_zone $binary_remote_addr zone=paperalive_requests:10m rate=10r/m;
+limit_conn_zone $server_name zone=paperalive_budget:1m;
+server {
+    listen 443 ssl;
+    server_name paperalive.example;
+    ssl_certificate /etc/letsencrypt/live/paperalive.example/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/paperalive.example/privkey.pem;
+    client_max_body_size 11m;
+    client_body_timeout 15s;
+    send_timeout 60s;
+    location /api/ {
+        limit_req zone=paperalive_requests burst=3 nodelay;
+        limit_req_status 429;
+        limit_conn paperalive_budget 4;
+        limit_conn_status 429;
+        proxy_connect_timeout 5s;
+        proxy_read_timeout 60s;
+        proxy_send_timeout 20s;
+        proxy_pass http://127.0.0.1:3000;
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-Proto https;
+    }
+    location / {
+        proxy_pass http://127.0.0.1:3000;
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-Proto https;
+    }
+}

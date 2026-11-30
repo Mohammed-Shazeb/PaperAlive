@@ -1,0 +1,32 @@
+async page => {
+ const checks=[];const check=(value,name)=>{if(!value)throw Error(name);checks.push(name);};
+ await page.goto('http://127.0.0.1:3005/');await page.goto('http://127.0.0.1:3005/#paper/ai-science');
+ await page.setViewportSize({width:1440,height:1000});
+ const popup=page.getByRole('dialog',{name:'Make it make sense'});
+ check(!await popup.isVisible(),'assistant starts closed');
+ await page.getByRole('button',{name:'Open paper assistant',exact:true}).click();
+ await popup.waitFor();check(await popup.getByRole('button',{name:'Overview',exact:true}).isVisible(),'overview opens from floating assistant');
+ await popup.getByRole('button',{name:'Check yourself',exact:true}).click();
+ const quiz=popup.locator('.quiz').first();await quiz.getByRole('button').filter({hasText:'The newest model'}).click();
+ check(await quiz.locator('.quiz-option.incorrect').count()===1,'wrong option shows red cross state');
+ check((await quiz.locator('[role=status]').textContent()).includes('Incorrect'),'wrong answer has explicit feedback');
+ await quiz.getByRole('button').filter({hasText:'A clear scientific question'}).click();
+ check(await quiz.locator('.quiz-option.correct').count()===1,'correct option shows green tick state');
+ check(await quiz.locator('.quiz-option.incorrect').count()===0,'changing answer clears previous wrong state');
+ await page.screenshot({path:'docs/screenshots/production/assistant-quiz-desktop.png',fullPage:true});
+ await page.keyboard.press('Escape');check(!await popup.isVisible(),'Escape closes popup');
+ check(await page.getByRole('button',{name:'Open paper assistant',exact:true}).evaluate(el=>el===document.activeElement),'focus returns to launcher');
+ await page.locator('.scene-node').first().click();await page.getByRole('button',{name:'Ask about this',exact:true}).click();
+ check(await popup.locator('.context-chip').isVisible(),'Ask about this opens contextual chat');
+ await popup.getByLabel('Your question',{exact:true}).fill('Explain this concept in simple terms.');await popup.getByRole('button',{name:'Send question',exact:true}).click();
+ await popup.locator('.exchange').first().waitFor({timeout:100000});
+ check(await popup.locator('.exchange .reference').count()>0,'real live chat returns cited answer');
+ await page.screenshot({path:'docs/screenshots/production/assistant-chat-desktop.png'});
+ await popup.locator('.exchange .reference').first().click();check(!await popup.isVisible(),'citation closes popup to reveal source');check(await page.locator('.source-passage mark').count()>0,'citation highlights evidence');
+ await page.setViewportSize({width:375,height:750});await page.getByRole('button',{name:'Open paper assistant',exact:true}).click();
+ await popup.getByRole('button',{name:'Check yourself',exact:true}).click();check(await popup.locator('.quiz-option.correct').count()===1,'answers persist after popup close');
+ await page.screenshot({path:'docs/screenshots/production/assistant-mobile.png'});
+ check(await popup.evaluate(el=>el.getBoundingClientRect().right<=innerWidth && el.getBoundingClientRect().bottom<=innerHeight),'mobile dialog fits viewport');
+ await popup.getByRole('button',{name:'Close paper assistant',exact:true}).click();
+ return {passed:checks.length,checks,live:'Actual Groq answer for prepared AI-science source'};
+}

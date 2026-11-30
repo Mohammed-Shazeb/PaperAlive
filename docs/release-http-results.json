@@ -1,0 +1,59 @@
+{
+  "testedAt": "2026-11-15T07:47:18.907Z",
+  "base": "http://127.0.0.1:3005",
+  "mode": "compiled production HTTP; synthetic negative fixtures; no live provider assertions",
+  "results": [
+    {
+      "name": "compiled landing and security headers",
+      "status": "passed"
+    },
+    {
+      "name": "static prism and icon assets",
+      "status": "passed"
+    },
+    {
+      "name": "configuration status is safe and uncached",
+      "status": "passed"
+    },
+    {
+      "name": "actual text ingestion with document-specific segments",
+      "status": "passed"
+    },
+    {
+      "name": "actual readable PDF extraction and worker loading",
+      "status": "passed"
+    },
+    {
+      "name": "cross-origin request rejected before parsing",
+      "status": "passed"
+    },
+    {
+      "name": "misleading media type rejected",
+      "status": "passed"
+    },
+    {
+      "name": "malformed JSON receives safe 400",
+      "status": "passed"
+    },
+    {
+      "name": "empty import receives recoverable 422",
+      "status": "passed"
+    },
+    {
+      "name": "oversized parsed text rejected",
+      "status": "passed"
+    },
+    {
+      "name": "chunked request byte cap without Content-Length",
+      "status": "passed"
+    },
+    {
+      "name": "missing-key scenario",
+      "status": "not applicable: privately configured"
+    },
+    {
+      "name": "missing private key is explicit and source is preserved",
+      "status": "passed"
+    }
+  ]
+}

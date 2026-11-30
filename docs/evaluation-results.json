@@ -1,0 +1,265 @@
+{
+  "date": "2026-11-14",
+  "reviewer": "Coding assistant; not independent scientific review",
+  "scope": "Ten identified sections from three papers; prepared analyses only",
+  "correctionRecheck": {
+    "aiOverviewDataReference": "present",
+    "biologySynthesisReference": "present",
+    "unsupportedStochasticWording": "removed",
+    "transcriptionDisclosure": "present"
+  },
+  "results": [
+    {
+      "paperId": "ai-science",
+      "source": "https://doi.org/10.1371/journal.pcbi.1013259",
+      "mode": "prepared",
+      "nodes": 6,
+      "edges": 5,
+      "referenceInstances": 12,
+      "found": 12,
+      "uniqueSegments": [
+        "ai-science-s1",
+        "ai-science-s2",
+        "ai-science-s3",
+        "ai-science-s4",
+        "ai-science-s5",
+        "ai-science-s6"
+      ],
+      "references": [
+        {
+          "segmentId": "ai-science-s1",
+          "quote": "first frame your scientific questions",
+          "status": "found"
+        },
+        {
+          "segmentId": "ai-science-s2",
+          "quote": "your data determines which algorithms are applicable",
+          "status": "found"
+        },
+        {
+          "segmentId": "ai-science-s3",
+          "quote": "other researchers might already have addressed research questions related to your own",
+          "status": "found"
+        },
+        {
+          "segmentId": "ai-science-s4",
+          "quote": "First, establish a baseline",
+          "status": "found"
+        },
+        {
+          "segmentId": "ai-science-s5",
+          "quote": "use synthetic data to explore the performance of your model in various scenarios",
+          "status": "found"
+        },
+        {
+          "segmentId": "ai-science-s6",
+          "quote": "the model’s generalisability beyond its training distribution must be carefully examined",
+          "status": "found"
+        },
+        {
+          "segmentId": "ai-science-s1",
+          "quote": "first frame your scientific questions",
+          "status": "found"
+        },
+        {
+          "segmentId": "ai-science-s2",
+          "quote": "your data determines which algorithms are applicable",
+          "status": "found"
+        },
+        {
+          "segmentId": "ai-science-s6",
+          "quote": "the model’s generalisability beyond its training distribution must be carefully examined",
+          "status": "found"
+        },
+        {
+          "segmentId": "ai-science-s1",
+          "quote": "first frame your scientific questions",
+          "status": "found"
+        },
+        {
+          "segmentId": "ai-science-s4",
+          "quote": "First, establish a baseline",
+          "status": "found"
+        },
+        {
+          "segmentId": "ai-science-s6",
+          "quote": "the model’s generalisability beyond its training distribution must be carefully examined",
+          "status": "found"
+        }
+      ]
+    },
+    {
+      "paperId": "growth-maths",
+      "source": "https://doi.org/10.3390/math8071174",
+      "mode": "prepared",
+      "nodes": 6,
+      "edges": 5,
+      "referenceInstances": 11,
+      "found": 11,
+      "uniqueSegments": [
+        "growth-maths-s1",
+        "growth-maths-s2",
+        "growth-maths-s3",
+        "growth-maths-s4",
+        "growth-maths-s5",
+        "growth-maths-s6"
+      ],
+      "references": [
+        {
+          "segmentId": "growth-maths-s1",
+          "quote": "the ratio of each two consecutive terms is a constant r",
+          "status": "found"
+        },
+        {
+          "segmentId": "growth-maths-s2",
+          "quote": "At the border of r=1, the series remains constant",
+          "status": "found"
+        },
+        {
+          "segmentId": "growth-maths-s3",
+          "quote": "Extending n to a real number",
+          "status": "found"
+        },
+        {
+          "segmentId": "growth-maths-s4",
+          "quote": "The exponential function grows for a>0, and decays for a<0",
+          "status": "found"
+        },
+        {
+          "segmentId": "growth-maths-s5",
+          "quote": "we may consider the doubling time",
+          "status": "found"
+        },
+        {
+          "segmentId": "growth-maths-s6",
+          "quote": "take the limit of Δt → 0",
+          "status": "found"
+        },
+        {
+          "segmentId": "growth-maths-s1",
+          "quote": "the ratio of each two consecutive terms is a constant r",
+          "status": "found"
+        },
+        {
+          "segmentId": "growth-maths-s6",
+          "quote": "take the limit of Δt → 0",
+          "status": "found"
+        },
+        {
+          "segmentId": "growth-maths-s2",
+          "quote": "At the border of r=1, the series remains constant",
+          "status": "found"
+        },
+        {
+          "segmentId": "growth-maths-s4",
+          "quote": "The exponential function grows for a>0, and decays for a<0",
+          "status": "found"
+        },
+        {
+          "segmentId": "growth-maths-s5",
+          "quote": "we may consider the doubling time",
+          "status": "found"
+        }
+      ]
+    },
+    {
+      "paperId": "gene-switch",
+      "source": "https://doi.org/10.1371/journal.pcbi.1012118",
+      "mode": "prepared",
+      "nodes": 6,
+      "edges": 4,
+      "referenceInstances": 16,
+      "found": 16,
+      "uniqueSegments": [
+        "gene-switch-s1",
+        "gene-switch-s2",
+        "gene-switch-s3",
+        "gene-switch-s4",
+        "gene-switch-s5",
+        "gene-switch-s6"
+      ],
+      "references": [
+        {
+          "segmentId": "gene-switch-s1",
+          "quote": "the gene switches between an inactive (off) and an active (on) state",
+          "status": "found"
+        },
+        {
+          "segmentId": "gene-switch-s2",
+          "quote": "switching of the gene between an active state G* and an inactive state G",
+          "status": "found"
+        },
+        {
+          "segmentId": "gene-switch-s3",
+          "quote": "synthesis of the gene product P",
+          "status": "found"
+        },
+        {
+          "segmentId": "gene-switch-s3",
+          "quote": "synthesis of the gene product P",
+          "status": "found"
+        },
+        {
+          "segmentId": "gene-switch-s4",
+          "quote": "decay of the gene product",
+          "status": "found"
+        },
+        {
+          "segmentId": "gene-switch-s5",
+          "quote": "fitting their steady-state mRNA or protein number distributions",
+          "status": "found"
+        },
+        {
+          "segmentId": "gene-switch-s6",
+          "quote": "others may deviate significantly from their real values",
+          "status": "found"
+        },
+        {
+          "segmentId": "gene-switch-s1",
+          "quote": "the gene switches between an inactive (off) and an active (on) state",
+          "status": "found"
+        },
+        {
+          "segmentId": "gene-switch-s2",
+          "quote": "switching of the gene between an active state G* and an inactive state G",
+          "status": "found"
+        },
+        {
+          "segmentId": "gene-switch-s3",
+          "quote": "synthesis of the gene product P",
+          "status": "found"
+        },
+        {
+          "segmentId": "gene-switch-s4",
+          "quote": "decay of the gene product",
+          "status": "found"
+        },
+        {
+          "segmentId": "gene-switch-s1",
+          "quote": "the gene switches between an inactive (off) and an active (on) state",
+          "status": "found"
+        },
+        {
+          "segmentId": "gene-switch-s6",
+          "quote": "others may deviate significantly from their real values",
+          "status": "found"
+        },
+        {
+          "segmentId": "gene-switch-s3",
+          "quote": "synthesis of the gene product P",
+          "status": "found"
+        },
+        {
+          "segmentId": "gene-switch-s4",
+          "quote": "decay of the gene product",
+          "status": "found"
+        },
+        {
+          "segmentId": "gene-switch-s6",
+          "quote": "others may deviate significantly from their real values",
+          "status": "found"
+        }
+      ]
+    }
+  ]
+}
