@@ -7,7 +7,7 @@ import VisualAtlas from './VisualAtlas';
 type Group=ReturnType<typeof paperSections>[number];
 function excerpts(groups:Group[]){
  const selected=groups.filter(g=>!/^references|bibliography/i.test(g.title));
- const budget=Math.floor(15000/Math.max(1,selected.length));
+ const budget=Math.floor(7200/Math.max(1,selected.length));
  return selected.flatMap(g=>{
   const candidates=g.segments.filter(s=>s.text.trim().length>40);
   const chosen=candidates.length>1?[candidates[0],candidates[candidates.length-1]]:candidates;
@@ -24,17 +24,17 @@ export function AnalysisView({data,open}:{data:PaperAnalysis;open?:(id:string)=>
  <details open={!open}><summary>{open?'Paper overview':'Theory and interpretation'}</summary>{data.overview.map((c,i)=><p key={i}>{c.text}</p>)}</details>
  {data.questions.length>0&&<section><h3>Check your understanding</h3>{data.questions.map(q=><fieldset key={q.id}><legend>{q.prompt}</legend>{q.options.map((option,i)=><button className="quiz-option" key={i} aria-pressed={choices[q.id]===i} onClick={()=>answer({...choices,[q.id]:i})}>{option}</button>)}{choices[q.id]!==undefined&&<p role="status">{choices[q.id]===q.answer?'✓ Correct.':'✗ Correct answer: '+q.options[q.answer]+'.'} {q.explanation}</p>}</fieldset>)}</section>}</article>;
 }
-export function UploadedAtlas({paper,open}:{paper:PaperDocument;open:(i:number)=>void}){
+export function UploadedAtlas({paper,open,onQuestions}:{paper:PaperDocument;open:(i:number)=>void;onQuestions:(questions:PaperAnalysis["questions"])=>void}){
  const [analysis,setAnalysis]=useState<PaperAnalysis>(),[error,setError]=useState(''),[attempt,retry]=useState(0);
  useEffect(()=>{
   const ctrl=new AbortController(),segments=excerpts(paperSections(paper));
   async function load(){
    if(!segments.length)throw Error('No substantive passages were available.');
    const response=await fetch('/api/analyze',{method:'POST',signal:ctrl.signal,headers:{'Content-Type':'application/json'},body:JSON.stringify({paper:{...paper,segments},selected:segments.map(s=>s.id)})});
-   const result=await response.json();if(!response.ok)throw Error(result.error??'Analysis unavailable');if(!ctrl.signal.aborted)setAnalysis(result.analysis.data);
+   const result=await response.json();if(!response.ok)throw Error(result.error??'Analysis unavailable');if(!ctrl.signal.aborted){setAnalysis(result.analysis.data);onQuestions(result.analysis.data.questions);}
   }
   load().catch(e=>{if(!ctrl.signal.aborted)setError(e.message);});return ()=>ctrl.abort();
- },[paper,attempt]);
+ },[paper,attempt,onQuestions]);
  const groups=paperSections(paper);
  function openPassage(id:string){
   const index=groups.findIndex(group=>group.segments.some(segment=>segment.id===id));
