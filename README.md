@@ -1,73 +1,88 @@
 # PaperAlive
 
-Explore papers through animated visual explanations and source-linked questions.
+[![PaperAlive landing page with its serif wordmark on a blue, violet, and peach background](docs/readme/hero.png)](https://paperalive.vercel.app/)
 
-[Open PaperAlive](https://paperalive.vercel.app/)
+**An interactive reading room for research papers.** Upload a PDF, follow an idea through a diagram, and open the passage behind it. When a sentence gets dense, highlight it and ask for an explanation alongside the original.
 
-The frontend runs on Vercel. A Node.js backend on Render handles PDF extraction and requests to Groq.
+**[Open PaperAlive](https://paperalive.vercel.app/)** · **[Watch the three-minute demo](https://youtu.be/Q2FwtuYdeSw)** · **[Upload a PDF](https://paperalive.vercel.app/#import/pdf)**
+
+## Inside the reading room
+
+### Follow an idea through the paper
+
+In the AI and science lesson, start at **Frame the question** and follow the arrow to **Understand the data**. The connection raises a practical question: which measurements would actually help answer yours? Select a concept in the **Visual atlas** to explore its role, then use the sidebar to open the relevant section.
+
+![Visual atlas for the AI and science lesson, connecting six stages from framing a question to evaluating the scientific result](docs/readme/visual-atlas.png)
+
+### Try the idea on a concrete example
+
+Open **Frame your scientific question** in **Section studio**. The river illustration lets you switch between **Channel**, **Stations**, and **Estimate**. Each view asks something different of the same landscape. Locating a river bend and deciding where to take measurements call for different evidence.
+
+![Section studio showing a river winding through a contour map, with selectable channel, station, and estimate labels](docs/readme/river-study.png)
+
+### Check your reading against the source
+
+In **Original paper**, choose **Select text to explain**, highlight a passage, and read the assistant’s response beside it. For practice, open **Paper assistant → Check yourself**. Choose an answer to see feedback and inspect the supporting text.
+
+## Choose a starting point
+
+| Prepared lesson | Something to try |
+| --- | --- |
+| [A thoughtful path into AI](https://paperalive.vercel.app/#paper/ai-science) | Trace how a scientific question shapes the choice of data, method, and baseline. |
+| [From a ratio to a rate](https://paperalive.vercel.app/#paper/growth-maths) | Predict where four doublings will land, then change the growth ratio and inspect the curve. |
+| [The gene that switches](https://paperalive.vercel.app/#paper/gene-switch) | Explore the active and inactive states of a gene in the telegraph model. |
+
+**Bring your own paper.** Upload a text-based PDF or paste a passage. Review the extracted text, then open the atlas or an individual section. Uploaded diagrams use selected excerpts. The river illustration and the growth experiment belong to their prepared lessons.
+
+## How it works
+
+1. **Extract.** PDF.js reads text from the document. PaperAlive groups it by section and assigns each passage an ID so the reader can find it again.
+2. **Explain.** The Node.js backend sends selected passages to Groq. Zod validates the structured response, and PaperAlive checks quoted text against the referenced passages. Readers can inspect the match and judge the interpretation themselves.
+3. **Explore.** Next.js and React display the reading room. React Flow renders concept maps, and Three.js powers animated illustrations. The frontend runs on Vercel and the backend runs on Render.
 
 ## Run locally
 
-Requires Node.js 22.13+ (tested with 24.15).
+Use Node.js 22.13 or later. From the repository root, run:
 
-```powershell
+```sh
 npm ci
 npm run dev
 ```
 
-Open the address printed by Next.js. To test a production build locally, run `npm run build` followed by `npm start`.
+Open the address printed by Next.js. The prepared lessons work without an API key. To enable live analysis and chat, copy `.env.example` to `.env.local`, set `GROQ_API_KEY`, and restart the server. The default model is `openai/gpt-oss-120b`. Use `GROQ_MODEL` to override it on the server.
 
-For live AI, copy `.env.example` to `.env.local`, set `GROQ_API_KEY` privately and restart. Default model: `openai/gpt-oss-120b`; optional server override `GROQ_MODEL`. Never put a key in client code. Prepared samples work without a key. Actual Groq analysis and chat have passed with synthetic text and PDF input. This verifies integration, not general scientific correctness.
+<details>
+<summary><strong>Checks and production build</strong></summary>
 
-## Implemented
+```sh
+npm run typecheck
+npm test
+npm run build
+npm start
+```
 
-- Reference-inspired prism hero, locally packaged fonts and responsive editorial workspace.
-- Three.js animated results with Play/Pause/Restart, deterministic steps, source selection, WebGL fallback and reduced-motion support. Motion represents educational reading focus, not scientific simulation.
-- Three prepared lessons; source search, exact quote highlighting, graph and list, keyboard selection, walkthrough, edits preserving originals, review flags, citation copy and Markdown note export.
-- Pasted text and server-side readable PDF extraction, preview and passage selection; original uploaded PDF viewer.
-- Server-side structured Groq analysis/chat with Zod validation, bounded retrieval/history, timeout, cancellation, duplicate prevention and stale-response isolation.
-- Source-grounded practice questions. No invented expert review or accuracy score.
+The test suite covers PDF extraction, passage references, graph validation, and provider failures. Browser checks and scientific review notes are documented in [release checks](docs/release-checks.md) and [evaluation](docs/evaluation.md).
 
-## Sources and licenses
+</details>
 
-Prepared on 2026-11-13, inspected by the coding assistant; independent scientific review pending. Selected excerpts only. Mathematical typesetting is transcribed to plain text; selected caption text omits rate symbols. The original publication remains authoritative.
+<details>
+<summary><strong>Upload limits and privacy</strong></summary>
 
-1. Crilly et al. (2025), *Ten simple rules for navigating AI in science*. https://doi.org/10.1371/journal.pcbi.1013259 — CC BY; selected Rules 1, 3, 6, 7, 10. Educational workflow, not an architecture benchmark.
-2. Okabe and Shudo (2020), *A Mathematical Model of Epidemics—A Tutorial for Students*. https://doi.org/10.3390/math8071174 — CC BY 4.0; Section 2 only. No epidemiological prediction.
-3. Jiao et al. (2024), *What can we learn when fitting a simple telegraph model to a complex gene expression model?* https://doi.org/10.1371/journal.pcbi.1012118 — CC BY; selected introduction, caption and abstract.
+PDF imports support up to 10 MB, 40 pages, and 300,000 extracted characters. Scan-only pages need OCR before import. Check the preview for multi-column reading order and equations. Figures embedded in uploads are available in the original PDF viewer.
 
-The typed sample manifest is `src/lib/samples.ts`: metadata, passages, claims, graph relationships, questions, limitations and review status. React Flow core is MIT. Font packages include their licenses. The prism shader derives from the supplied user reference.
+Files go to the backend for extraction. Live analysis sends selected text to Groq, and chat includes relevant passages and up to four prior exchanges. Imports, edits, and conversation stay in browser session memory and clear on refresh.
 
-## Limits and privacy
+</details>
 
-10 MB / 40 PDF pages / 80,000 extracted characters / 200 passages. Analysis: selected complete passages up to 18,000 characters. Chat: retrieved text up to 10,000 characters and four prior exchanges. Output capped at 6,500 tokens. Provider timeout 45 seconds. One automatic format-repair retry on invalid structured output; no provider switching. Each attempt has a 45-second deadline. Rate-limit errors show Retry-After.
+<details>
+<summary><strong>Sample papers and attribution</strong></summary>
 
-State lives in browser memory. Refresh clears imports, edits and conversation; samples reopen from their hash URL. Files and document bodies are not persistently stored or deliberately logged. Extraction sends files to this server; analysis and chat send selected text to Groq. No OCR, arbitrary URL ingestion, figure recognition, accounts, analytics or local persistence.
+The lessons cover selected excerpts. Some mathematical notation is transcribed to plain text. The [sample manifest](src/lib/samples.ts) records coverage, references, and review status. Independent scientific review is pending.
 
-Server limits are process-wide in-memory counters (12 AI calls/minute, 30 ingestion calls/minute). Before public multi-instance hosting, add a shared per-user/IP limiter, infrastructure body/time limits and operational monitoring without document logging.
+- Crilly et al. (2025), *Ten simple rules for navigating AI in science*. Selected material from Rules 1, 3, 6, 7, and 10. CC BY. [Original publication](https://doi.org/10.1371/journal.pcbi.1013259)
+- Okabe and Shudo (2020), *A Mathematical Model of Epidemics—A Tutorial for Students*. The growth lesson uses Section 2. CC BY 4.0. [Original publication](https://doi.org/10.3390/math8071174)
+- Jiao et al. (2024), *What can we learn when fitting a simple telegraph model to a complex gene expression model?* Selected material from the abstract, introduction, and a figure caption. CC BY. [Original publication](https://doi.org/10.1371/journal.pcbi.1012118)
 
-## Checks
+React Flow core and Three.js use the MIT license. Font packages include their licenses. The prism shader derives from the supplied visual reference.
 
-`npm run typecheck`; `npm test`; `npm run build`.
-
-Tests include real PDF.js extraction on labeled synthetic fixtures, malformed/encrypted/scan-only/oversized inputs, quote ambiguity and whitespace mapping, document isolation, invalid graphs, provider failures and hostile source data. Mocked provider tests are not live validation.
-
-Browser scripts in `tests/browser-*.js` run with Playwright CLI `run-code --filename=...` against port 3000. Completed: journey 23 assertions, responsive 26 assertions across 375/768/1024/1440, resilience 9 assertions. Screenshots in `docs/screenshots`. Additional animation, visual, generated-fixture and real live browser checks are recorded in docs/release-checks.md. Current screenshots are in docs/screenshots/production.
-
-Real-paper extraction: AI PDF yielded 12 pages, 139 passages and 45,801 characters, with ordering warnings. Full biology PDF exceeded the 80,000-character cap and correctly required a shorter input. A synthetic readable two-page PDF passed extraction and browser preview.
-
-## Remaining work
-
-Ten sections across three prepared papers have been reviewed, with 39/39 references matched and two evidence gaps corrected. Actual live text/PDF analysis and chat succeeded, and a live browser journey exercised animation and an unsupported question. Broader live scientific evaluation, independent review, student feedback, event requirements and video production remain pending. Bounded Three.js explanations are implemented; arbitrary simulations and generated illustrations remain optional. See docs/evaluation.md and docs/release-checks.md.
-
-## Architecture
-
-`src/lib/model.ts`: bounded typed records. `ingest.ts`: extraction and identity. `evidence.ts`: normalized matching with original offsets and retrieval. `server.ts`: provider/security boundaries. `src/app/api`: ingestion, analysis, chat, status. React components render text and structured graph data, never model-generated HTML or executable code.
-
-## Reading room
-
-Three.js is MIT licensed. The scene plan accepts validated records; code owns geometry, timing and rendering.
-
-
-Overview, Chat and Check yourself are available from the bottom-right Paper assistant button. Quiz answers show green ticks or red crosses with explanatory feedback.
-
+</details>
