@@ -1,8 +1,12 @@
 # PaperAlive
 
-Explore papers through animated visual explanations and source-linked questions. Local release checkpoint: 2026-11-15.
+Explore papers through animated visual explanations and source-linked questions.
 
-## Run
+[Open PaperAlive](https://paperalive.vercel.app/)
+
+The frontend runs on Vercel. A Node.js backend on Render handles PDF extraction and requests to Groq.
+
+## Run locally
 
 Requires Node.js 22.13+ (tested with 24.15).
 
@@ -11,7 +15,7 @@ npm ci
 npm run dev
 ```
 
-Open http://127.0.0.1:3000. For production: `npm run build`, then `npm start`. Deploy as a Node.js Next.js application, not a static export. No external deployment has been performed.
+Open the address printed by Next.js. To test a production build locally, run `npm run build` followed by `npm start`.
 
 For live AI, copy `.env.example` to `.env.local`, set `GROQ_API_KEY` privately and restart. Default model: `openai/gpt-oss-120b`; optional server override `GROQ_MODEL`. Never put a key in client code. Prepared samples work without a key. Actual Groq analysis and chat have passed with synthetic text and PDF input. This verifies integration, not general scientific correctness.
 
@@ -40,7 +44,7 @@ The typed sample manifest is `src/lib/samples.ts`: metadata, passages, claims, g
 
 State lives in browser memory. Refresh clears imports, edits and conversation; samples reopen from their hash URL. Files and document bodies are not persistently stored or deliberately logged. Extraction sends files to this server; analysis and chat send selected text to Groq. No OCR, arbitrary URL ingestion, figure recognition, accounts, analytics or local persistence.
 
-Server limits are process-wide in-memory counters (12 AI calls/minute, 30 ingestion calls/minute). Before public multi-instance hosting, add a shared per-user/IP limiter, infrastructure body/time limits and operational monitoring without document logging. The current deployment target is local review.
+Server limits are process-wide in-memory counters (12 AI calls/minute, 30 ingestion calls/minute). Before public multi-instance hosting, add a shared per-user/IP limiter, infrastructure body/time limits and operational monitoring without document logging.
 
 ## Checks
 
@@ -54,15 +58,15 @@ Real-paper extraction: AI PDF yielded 12 pages, 139 passages and 45,801 characte
 
 ## Remaining work
 
-Ten sections across three prepared papers have been reviewed, with 39/39 references matched and two evidence gaps corrected. Actual live text/PDF analysis and chat succeeded, and a live browser journey exercised animation and an unsupported question. Broader live scientific evaluation, independent review, student feedback, event requirements, hosting and video production remain pending. Bounded Three.js explanations are implemented; arbitrary simulations and generated illustrations remain optional. See docs/evaluation.md and docs/release-checks.md.
+Ten sections across three prepared papers have been reviewed, with 39/39 references matched and two evidence gaps corrected. Actual live text/PDF analysis and chat succeeded, and a live browser journey exercised animation and an unsupported question. Broader live scientific evaluation, independent review, student feedback, event requirements and video production remain pending. Bounded Three.js explanations are implemented; arbitrary simulations and generated illustrations remain optional. See docs/evaluation.md and docs/release-checks.md.
 
 ## Architecture
 
 `src/lib/model.ts`: bounded typed records. `ingest.ts`: extraction and identity. `evidence.ts`: normalized matching with original offsets and retrieval. `server.ts`: provider/security boundaries. `src/app/api`: ingestion, analysis, chat, status. React components render text and structured graph data, never model-generated HTML or executable code.
 
-## Current local review
+## Reading room
 
-Open http://127.0.0.1:3005 while the review server is running. Restart with the commands in docs/production-readiness.md. Docker is excluded. Three.js is MIT licensed. The scene plan accepts validated records; code owns geometry, timing and rendering.
+Three.js is MIT licensed. The scene plan accepts validated records; code owns geometry, timing and rendering.
 
 
 Overview, Chat and Check yourself are available from the bottom-right Paper assistant button. Quiz answers show green ticks or red crosses with explanatory feedback.
